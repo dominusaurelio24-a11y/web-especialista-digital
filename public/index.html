@@ -71,7 +71,7 @@
       // the Render URL at deploy time (Session 5). Empty by
       // default — the chat then uses the rule-based agent, so the
       // demo never breaks when the backend is not deployed yet.
-      var backendUrl = window.COMERCIAL_BACKEND_URL || '';
+      window.COMERCIAL_BACKEND_URL = 'https://comercial-backend-3ytz.onrender.com'; var backendUrl = window.COMERCIAL_BACKEND_URL || '';
 
       // Stable session id so the backend keeps the discovery
       // state (answers, diagnosis) across messages.
