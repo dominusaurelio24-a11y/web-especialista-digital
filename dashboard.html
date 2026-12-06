@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de la operadora — Soluciones Hogar Miami (demo)</title>
+  <meta name="description" content="Panel de la operadora del Especialista Comercial: conversaciones de hoy, leads, cola de humano y seguimientos." />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-header__name" data-i18n="nav.dashboard">Panel de la operadora</h1>
+    <span class="site-header__tag">Soluciones Hogar Miami — demo</span>
+    <nav class="site-header__nav" aria-label="Navegación principal">
+      <a href="index.html" data-i18n="nav.site">Ver el sitio</a>
+      <button type="button" class="site-header__lang" id="lang-toggle" aria-label="Change language">English</button>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <h2 data-i18n="dashboard.title">Hoy: conversaciones, leads y seguimientos</h2>
+    <p><span class="demo-note" data-i18n="dashboard.demoNote">Demo — datos ficticios de hoy; el hilo de WhatsApp es simulado, sin WhatsApp real.</span>
+    <button type="button" class="button button--secondary" id="reset-demo" data-i18n="dashboard.reset">Restablecer datos demo</button></p>
+    <div id="dashboard-root"><!-- filled by dashboard.js --></div>
+  </main>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/seguimiento.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    (function () {
+      var i18n = window.ComercialI18n;
+      var lang = i18n.init(document);
+      var root = document.getElementById('dashboard-root');
+      var data = window.ComercialDashboard.loadData(function () {
+        return window.ComercialDemoData.seedDemoData(new Date());
+      });
+      function render() {
+        window.ComercialDashboard.renderDashboard(root, data, window.ComercialDemoData, lang);
+        document.getElementById('lang-toggle').textContent = i18n.translate('lang.toggle', lang);
+      }
+      render();
+      document.getElementById('reset-demo').addEventListener('click', function () {
+        data = window.ComercialDashboard.resetData(function () {
+          return window.ComercialDemoData.seedDemoData(new Date());
+        });
+        render();
+      });
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        lang = i18n.toggleLang(lang);
+        i18n.saveLang(lang);
+        i18n.applyI18n(document, lang);
+        render();
+      });
+    }());
+  </script>
+</body>
+</html>
