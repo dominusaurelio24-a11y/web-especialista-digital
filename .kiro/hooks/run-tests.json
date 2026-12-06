@@ -1,0 +1,17 @@
+{
+  "hooks": [
+    {
+      "action": {
+        "command": "node tests/diagnostico.test.js && node tests/intents.test.js && node tests/chat.test.js && node tests/demo-data.test.js && node tests/i18n.test.js && node tests/seguimiento.test.js && node tests/taller.test.js && node tests/server.test.js && node tests/mcp.test.js",
+        "cwd": "${workspaceRoot}",
+        "type": "command"
+      },
+      "description": "Run the full unit-test suite (9 files) when a JS file under public/js/ or tests/ is saved. Reports pass/fail in the session.",
+      "event": "file:save",
+      "filters": {
+        "filePattern": "(public/js/.*\\.js|tests/.*\\.js)"
+      },
+      "name": "run-tests-on-save"
+    }
+  ]
+}

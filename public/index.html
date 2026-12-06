@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soluciones Hogar Miami — Asistente comercial digital (demo)</title>
+  <meta name="description" content="Demo: el asistente comercial digital de Soluciones Hogar Miami. Diagnóstico, microresultado y seguimiento por chat." />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-header__name">Soluciones Hogar Miami</h1>
+    <span class="site-header__tag">Servicios para el hogar en Miami</span>
+    <nav class="site-header__nav" aria-label="Navegación principal">
+      <a href="#servicios" data-i18n="nav.services">Servicios</a>
+      <a href="#ofertas" data-i18n="nav.offers">Ofertas</a>
+      <a href="dashboard.html" data-i18n="nav.dashboard">Panel de la operadora</a>
+      <button type="button" class="site-header__lang" id="lang-toggle" aria-label="Change language">English</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2 data-i18n="hero.title">Tu WhatsApp atendido y con seguimiento, 24/7</h2>
+      <p data-i18n="hero.subtitle">Chatea con nuestro asistente comercial: te hace un diagnóstico
+      en 4 preguntas, te muestra lo que pierdes hoy por no contestar
+      a tiempo y te propone el siguiente paso.</p>
+      <button type="button" class="button" id="open-chat" data-i18n="hero.cta">Chatear con el asistente</button>
+      <p><span class="demo-note" data-i18n="hero.demoNote">Demo — negocio ficticio, precios de demo, sin WhatsApp real.</span></p>
+    </section>
+
+    <section class="section" id="servicios" aria-labelledby="servicios-title">
+      <h3 id="servicios-title" data-i18n="sections.services">Servicios</h3>
+      <div class="cards" id="services-list"><!-- filled by index.js inline below --></div>
+    </section>
+
+    <section class="section" id="ofertas" aria-labelledby="ofertas-title">
+      <h3 id="ofertas-title" data-i18n="sections.offers">Ofertas del paquete comercial</h3>
+      <div class="cards" id="offers-list"><!-- filled by index.js inline below --></div>
+    </section>
+
+    <section class="section" aria-labelledby="horario-title">
+      <h3 id="horario-title" data-i18n="sections.hours">Horario y contacto</h3>
+      <p id="hours-line"></p>
+      <p id="contact-line"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.text">Soluciones Hogar Miami es un negocio ficticio creado para esta demo.
+    Dirección y teléfono ficticios. El asistente es IA: responde solo con
+    el catálogo y el diagnóstico de tu negocio.</p>
+  </footer>
+
+  <div id="chat-widget"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/seguimiento.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    // Render catalogue data into the page (no invented content:
+    // everything comes from catalog.js).
+    (function () {
+      var catalog = window.ComercialCatalog;
+      var i18n = window.ComercialI18n;
+      var lang = i18n.init(document);
+
+      // Live-AI backend URL: set window.COMERCIAL_BACKEND_URL to
+      // the Render URL at deploy time (Session 5). Empty by
+      // default — the chat then uses the rule-based agent, so the
+      // demo never breaks when the backend is not deployed yet.
+      var backendUrl = window.COMERCIAL_BACKEND_URL || '';
+
+      // Stable session id so the backend keeps the discovery
+      // state (answers, diagnosis) across messages.
+      var sessionId = null;
+      try {
+        sessionId = localStorage.getItem('comercial-session-id');
+        if (!sessionId) {
+          sessionId = 'web-' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+          localStorage.setItem('comercial-session-id', sessionId);
+        }
+      } catch (e) { sessionId = 'web-' + Date.now(); }
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderPage(l) {
+        var servicesEl = document.getElementById('services-list');
+        servicesEl.innerHTML = catalog.listServices().map(function (s) {
+          return '<article class="card"><h4>' + esc(s.icon) + ' ' + esc(s.name[l]) + '</h4>' +
+            '<p>' + esc(s.description[l]) + '</p>' +
+            '<p class="card__price">' + (l === 'es' ? 'desde US$' : 'from US$') + s.priceUSD + '</p></article>';
+        }).join('');
+
+        var offersEl = document.getElementById('offers-list');
+        offersEl.innerHTML = catalog.listOffers().map(function (o) {
+          return '<article class="card"><h4>' + esc(o.name[l]) + '</h4>' +
+            '<p>' + esc(o.description[l]) + '</p>' +
+            '<p class="card__price">US$' + o.priceUSD + ' · ' + esc(o.priceNote[l]) + '</p></article>';
+        }).join('');
+
+        document.getElementById('hours-line').textContent = catalog.HOURS.label[l];
+        var b = catalog.BUSINESS;
+        document.getElementById('contact-line').textContent =
+          (l === 'es' ? 'Dirección (demo): ' : 'Address (demo): ') + b.address +
+          ' · ' + (l === 'es' ? 'Teléfono: ' : 'Phone: ') + b.phone;
+
+        document.getElementById('lang-toggle').textContent = i18n.translate('lang.toggle', l);
+      }
+
+      renderPage(lang);
+
+      var session = window.ComercialChat.createChatSession(
+        catalog, window.ComercialSeguimiento, window.ComercialAgent);
+      var widget = window.ComercialChat.mountChatWidget(
+        document.getElementById('chat-widget'), session,
+        { lang: lang, backendUrl: backendUrl, sessionId: sessionId });
+      document.getElementById('open-chat').addEventListener('click', function () {
+        if (widget) widget.open();
+      });
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        lang = i18n.toggleLang(lang);
+        i18n.saveLang(lang);
+        i18n.applyI18n(document, lang);
+        renderPage(lang);
+        // Re-apply the widget labels in the new language.
+        i18n.applyI18n(document.getElementById('chat-widget'), lang);
+      });
+    }());
+  </script>
+</body>
+</html>
