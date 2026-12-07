@@ -207,8 +207,8 @@
   // the visitor's detected language (Requirement 2.3).
   var TEXTS = {
     greeting: {
-      en: 'Hi! I am the commercial agent of {business}. Tell me about your business and I will show you what you lose today by not answering your customers — or ask me about services, prices and hours.',
-      es: '¡Hola! Soy el agente comercial de {business}. Cuéntame de tu negocio y te muestro lo que pierdes hoy por no atender a tus clientes — o pregúntame por servicios, precios y horarios.',
+      en: 'Hi! I am the Web Specialist of {business}. Tell me about your business and I will show you what you lose today by not answering your customers — or ask me about services, prices and hours.',
+      es: '¡Hola! Soy el Especialista Web de {business}. Cuéntame de tu negocio y te muestro lo que pierdes hoy por no atender a tus clientes — o pregúntame por servicios, precios y horarios.',
     },
     startDiscovery: {
       en: 'Great — let’s diagnose your business in 4 quick questions. {question}',
