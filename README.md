@@ -1,20 +1,20 @@
-# Especialista Comercial — demo viva con IA real (DOMINUS)
+# Especialista Web — demo viva con IA real (DOMINUS)
 
-**El Especialista Comercial** es el agente digital de ventas de «Soluciones Hogar Miami», una pyme ficticia de servicios para el hogar en Miami. Atiende por chat al visitante, le hace el diagnóstico de su negocio, le entrega un microresultado (qué pierde hoy por no atender a sus clientes), le propone el siguiente paso (auditoría, llamada o propuesta) y hace seguimiento al día siguiente.
+**El Especialista Web** es el agente digital de ventas de «Soluciones Hogar Miami», una pyme ficticia de servicios para el hogar en Miami. Atiende por chat al visitante, le hace el diagnóstico de su negocio, le entrega un microresultado (qué pierde hoy por no atender a sus clientes), le propone el siguiente paso (auditoría, llamada o propuesta) y hace seguimiento al día siguiente.
 
-Es el Especialista Digital #2 del catálogo **DOMINUS** y la demo viva de lo que DOMINUS vende («WhatsApp atendido y con seguimiento»): la misma plantilla (catálogo + agente + panel) se convierte en el comercial de cualquier pyme cambiando solo el archivo de datos. Está construido sobre la plantilla de **Aura** (especialista #1, atención al cliente, salón de Miami).
+Es el Especialista Digital #2 del catálogo **DOMINUS** y la demo viva de lo que DOMINUS vende («WhatsApp atendido y con seguimiento»): la misma plantilla (catálogo + agente + panel) se convierte en el especialista web de cualquier pyme cambiando solo el archivo de datos. Está construido sobre la plantilla de **Aura** (especialista #1, atención al cliente, salón de Miami).
 
 ---
 
 ## Demo
 
-🌐 **URL pública:** `https://dominusaurelio24-a11y.github.io/comercial-especialista-digital/` _(pendiente de despliegue por el Supervisor — Sesión 6, ítem 22; el repo aún no existe)_
+🌐 **URL pública:** `https://dominusaurelio24-a11y.github.io/web-especialista-digital/`
 
 📹 **Video demo:** _(pendiente de grabación tras el despliegue — Sesión 7, ítem 28)_
 
 ---
 
-## ¿Qué hace el Comercial?
+## ¿Qué hace el Especialista Web?
 
 | Función | Descripción |
 |---|---|
@@ -63,7 +63,7 @@ Luego abre `public/index.html` en el navegador. El frontend detecta el backend y
 ## Estructura del proyecto
 
 ```
-comercial-especialista-digital/
+web-especialista-digital/
 ├── .kiro/
 │   ├── specs/comercial-especialista-digital/   # requirements, design, tasks
 │   ├── steering/                                # product.md, tech.md, structure.md
