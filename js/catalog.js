@@ -126,8 +126,8 @@
         es: 'Puesta en Marcha',
       },
       description: {
-        en: 'We set up your digital commercial assistant with your catalogue, hours and follow-up flow.',
-        es: 'Configuramos tu asistente comercial digital con tu catálogo, horarios y flujo de seguimiento.',
+        en: 'We set up your Web Specialist with your catalogue, hours and follow-up flow.',
+        es: 'Configuramos tu Especialista Web con tu catálogo, horarios y flujo de seguimiento.',
       },
     },
     {

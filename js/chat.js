@@ -206,7 +206,7 @@
       '<button type="button" class="chat-widget__button" aria-label="Chat" aria-expanded="false">' +
       '<span class="chat-widget__button-label" aria-hidden="true">💬</span></button>' +
       '<section class="chat-widget__panel" hidden aria-label="Chat">' +
-      '<header class="chat-widget__header"><span class="chat-widget__title" data-i18n="chat.title">Asistente comercial</span>' +
+      '<header class="chat-widget__header"><span class="chat-widget__title" data-i18n="chat.title">Especialista Web</span>' +
       '<span class="chat-widget__subtitle" data-i18n="chat.subtitle">IA · responde en tu idioma</span>' +
       '<button type="button" class="chat-widget__close" data-i18n-aria-label="chat.close" aria-label="Cerrar chat">×</button></header>' +
       '<div class="chat-widget__messages" role="log" aria-live="polite"></div>' +
